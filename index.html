@@ -119,18 +119,24 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
   #cases,#more-cases{scroll-margin-top:calc(104px + env(safe-area-inset-top,0px))}
 }
 .case{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.frame{background:var(--frame);color:var(--frame-ink);aspect-ratio:16/10;max-width:100%;position:relative;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
-.frame::before,.frame::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--accent);opacity:.85}
+.frame{background:var(--frame);color:var(--frame-ink);position:relative}
+.frame-media{aspect-ratio:16/9;overflow:hidden}
+.frame-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center var(--crop,50%)}
+.frame::before,.frame::after{content:"";position:absolute;z-index:1;width:18px;height:18px;border:2px solid var(--accent);opacity:.85;pointer-events:none}
 .frame::before{top:12px;left:12px;border-right:0;border-bottom:0}
 .frame::after{bottom:12px;right:12px;border-left:0;border-top:0}
-.frame .tc{font-family:var(--mono);font-size:12px;display:flex;justify-content:space-between;padding-left:22px;opacity:.8}
-.frame .big{font-family:var(--display);font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+.frame .tc{position:absolute;inset:12px 12px auto 34px;font-family:var(--mono);font-size:12px;display:flex;justify-content:space-between}
+.frame .tc span{padding:3px 7px;border-radius:4px;background:rgba(10,12,16,.82)}
+.frame .big{padding:16px 30px 16px 16px;font-family:var(--display);font-weight:800;font-size:clamp(30px,3.8vw,46px);line-height:1;font-variant-numeric:tabular-nums}
 .frame .big small{display:block;font-family:var(--body);font-weight:500;font-size:14px;opacity:.75;margin-top:8px;line-height:1.3}
 .case .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .case .niche{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .case h3{font-size:19px;line-height:1.25;font-weight:700}
 .case p{margin:0;font-size:15px;color:var(--muted)}
 .case ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px}
+.case-stats{border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.case-stats summary{cursor:pointer;font-weight:600}
+.case-stats img{display:block;width:100%;aspect-ratio:2.27;object-fit:cover;object-position:center bottom;border-radius:10px;margin-top:8px}
 .case .more{margin-top:auto;padding-top:6px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
 .case .more:hover{color:var(--accent)}
 .cases-foot{margin-top:24px;font-size:15px;color:var(--muted)}
@@ -236,6 +242,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18p
       <div class="cases">
         <article class="case">
           <div class="frame">
+            <div class="frame-media"><img src="case-weight.jpg" alt="" loading="lazy" decoding="async" style="--crop:28%"></div>
             <div class="tc"><span>REELS</span><span>00:45</span></div>
             <div class="big">40 заявок<small>80 000+ просмотров с одного рилса</small></div>
           </div>
@@ -254,6 +261,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18p
 
         <article class="case">
           <div class="frame">
+            <div class="frame-media"><img src="case-moto2.jpg" alt="" loading="lazy" decoding="async" style="--crop:47%"></div>
             <div class="tc"><span>REELS</span><span>00:35</span></div>
             <div class="big">+448<small>подписчиков с одного ролика</small></div>
           </div>
@@ -266,12 +274,17 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18p
               <li>съёмка на профессиональную камеру, динамичный монтаж</li>
               <li>воронка: комментарий → Telegram-канал → покупка</li>
             </ul>
+            <details class="case-stats">
+              <summary>Статистика ролика</summary>
+              <img src="case-moto2-stats.jpg" alt="171 198 просмотров, 148 877 охваченных аккаунтов, 14 секунд среднего просмотра и 448 подписок" loading="lazy" decoding="async">
+            </details>
             <button class="play" type="button" data-video="v/moto2.mp4" data-poster="v/moto2.jpg" data-cap="Магазин мотозапчастей · +448 подписчиков">Смотреть ролик</button>
           </div>
         </article>
 
         <article class="case">
           <div class="frame">
+            <div class="frame-media"><img src="case-moto1.jpg" alt="" loading="lazy" decoding="async" style="--crop:37%"></div>
             <div class="tc"><span>REELS</span><span>01:06</span></div>
             <div class="big">+261<small>подписчик с одного ролика</small></div>
           </div>
@@ -284,12 +297,17 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18p
               <li>выгода: не просто замена, а улучшение</li>
               <li>воронка: комментарий → Telegram-канал → заказ</li>
             </ul>
+            <details class="case-stats">
+              <summary>Статистика ролика</summary>
+              <img src="case-moto1-stats.jpg" alt="122 162 просмотра, 92 399 охваченных аккаунтов, 14 секунд среднего просмотра и 261 подписка" loading="lazy" decoding="async">
+            </details>
             <button class="play" type="button" data-video="v/moto1.mp4" data-poster="v/moto1.jpg" data-cap="Магазин мотозапчастей · +261 подписчик">Смотреть ролик</button>
           </div>
         </article>
 
         <article class="case">
           <div class="frame">
+            <div class="frame-media"><img src="case-youtube.jpg" alt="График роста просмотров на YouTube" loading="lazy" decoding="async"></div>
             <div class="tc"><span>YOUTUBE</span><span>1 видео</span></div>
             <div class="big">×15<small>с ~70 до 1 100+ просмотров и 24 горячих лида</small></div>
           </div>
@@ -308,6 +326,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18p
 
         <article class="case">
           <div class="frame">
+            <div class="frame-media"><img src="case-detail.jpg" alt="" loading="lazy" decoding="async" style="--crop:57%"></div>
             <div class="tc"><span>REELS</span><span>00:35</span></div>
             <div class="big">Первые клиенты<small>сразу после старта продвижения</small></div>
           </div>
@@ -326,6 +345,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18p
 
         <article class="case">
           <div class="frame">
+            <div class="frame-media"><img src="case-fitness.jpg" alt="" loading="lazy" decoding="async" style="--crop:33%"></div>
             <div class="tc"><span>REELS</span><span>00:25</span></div>
             <div class="big">Рубрика<small>«Перевод с тренерского»</small></div>
           </div>
